@@ -1,16 +1,14 @@
+/* Colors come from colors.css, which darkman copies from dark.css / light.css
+   (GitHub Dark / Light High Contrast). Don't hardcode colors here. */
 @import url("colors.css");
 
 * {
   /* `otf-font-awesome` is required to be installed for icons */
-  /* font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif; */
   font-family: "Inter", "Font Awesome 7 Free", Roboto, Helvetica, Arial, sans-serif;
   font-size: 13px;
 }
 
 window#waybar {
-  /* background-color: rgba(43, 48, 59, 0.5); */
-  /* border-bottom: 3px solid rgba(100, 114, 125, 0.5); */
-  /* color: #ffffff; */
   background-color: @bg-color;
   border: 1px solid @border-color;
   color: @fg-color;
@@ -21,26 +19,6 @@ window#waybar {
 window#waybar.hidden {
   opacity: 0.2;
 }
-
-/*
-window#waybar.empty {
-    background-color: transparent;
-}
-window#waybar.solo {
-    background-color: #FFFFFF;
-}
-*/
-
-/**/
-/* window#waybar.termite { */
-/*   background-color: #3F3F3F; */
-/* } */
-
-/**/
-/* window#waybar.chromium { */
-/*   background-color: #000000; */
-/*   border: none; */
-/* } */
 
 button {
   /* Use box-shadow instead of border so the text isn't offset */
@@ -53,38 +31,10 @@ button {
 /* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
   background: inherit;
-  box-shadow: inset 0 -3px #ffffff;
+  box-shadow: inset 0 -3px @accent;
 }
 
-/* you can set a style on hover for any module like this */
-#pulseaudio:hover {
-  background-color: #a37800;
-}
-
-#workspaces button {
-  padding: 0 5px;
-  background-color: transparent;
-  color: @fg-color;
-}
-
-#workspaces button:hover {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-#workspaces button.focused {
-  background-color: #64727D;
-  box-shadow: inset 0 -3px #ffffff;
-}
-
-#workspaces button.urgent {
-  background-color: #eb4d4b;
-}
-
-#mode {
-  background-color: #64727D;
-  box-shadow: inset 0 -3px #ffffff;
-}
-
+/* Shared module look: subtle surface, high-contrast text, colored underline for state */
 #clock,
 #battery,
 #cpu,
@@ -93,17 +43,22 @@ button:hover {
 #temperature,
 #backlight,
 #network,
+#bluetooth,
 #pulseaudio,
 #wireplumber,
 #custom-media,
+#custom-power,
 #tray,
 #mode,
+#language,
 #idle_inhibitor,
 #scratchpad,
 #power-profiles-daemon,
 #mpd {
   padding: 0 10px;
-  color: #ffffff;
+  background-color: @bg-subtle;
+  color: @fg-color;
+  box-shadow: inset 0 -2px @fg-muted;
 }
 
 #window,
@@ -121,32 +76,137 @@ button:hover {
   margin-right: 0;
 }
 
-#clock {
-  background-color: #64727D;
+/* Workspaces */
+#workspaces button {
+  padding: 0 8px;
+  background-color: transparent;
+  color: @fg-muted;
 }
 
+#workspaces button:hover {
+  background-color: @bg-hover;
+  color: @fg-color;
+}
+
+#workspaces button.focused {
+  background-color: @accent;
+  color: @on-emphasis;
+  box-shadow: inset 0 -3px @fg-color;
+}
+
+#workspaces button.urgent {
+  background-color: @danger;
+  color: @on-emphasis;
+}
+
+#mode {
+  background-color: @done;
+  color: @on-emphasis;
+  box-shadow: inset 0 -2px @fg-color;
+}
+
+/* Per-module accent (underline) */
+#clock {
+  box-shadow: inset 0 -2px @accent;
+}
+
+#cpu {
+  box-shadow: inset 0 -2px @success;
+}
+
+#memory {
+  box-shadow: inset 0 -2px @done;
+}
+
+#disk {
+  box-shadow: inset 0 -2px @severe;
+}
+
+#backlight {
+  box-shadow: inset 0 -2px @warning;
+}
+
+#network {
+  box-shadow: inset 0 -2px @accent;
+}
+
+#network.disconnected {
+  background-color: @danger;
+  color: @on-emphasis;
+}
+
+#bluetooth {
+  box-shadow: inset 0 -2px @accent;
+}
+
+#pulseaudio {
+  box-shadow: inset 0 -2px @warning;
+}
+
+#pulseaudio:hover {
+  background-color: @bg-hover;
+}
+
+#pulseaudio.muted {
+  color: @fg-muted;
+  box-shadow: inset 0 -2px @fg-muted;
+}
+
+#wireplumber {
+  box-shadow: inset 0 -2px @warning;
+}
+
+#wireplumber.muted {
+  background-color: @danger;
+  color: @on-emphasis;
+}
+
+#temperature {
+  box-shadow: inset 0 -2px @severe;
+}
+
+#temperature.critical {
+  background-color: @danger;
+  color: @on-emphasis;
+}
+
+#language {
+  box-shadow: inset 0 -2px @done;
+  min-width: 16px;
+}
+
+#custom-power {
+  color: @danger;
+  box-shadow: inset 0 -2px @danger;
+}
+
+/* Battery */
 #battery {
-  background-color: #ffffff;
-  color: #000000;
+  box-shadow: inset 0 -2px @success;
+}
+
+#battery.warning:not(.charging) {
+  color: @warning;
+  box-shadow: inset 0 -2px @warning;
 }
 
 #battery.charging,
 #battery.plugged {
-  color: #ffffff;
-  background-color: #26A65B;
+  background-color: @success;
+  color: @on-emphasis;
 }
 
 @keyframes blink {
   to {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: @fg-color;
+    color: @bg-color;
   }
 }
 
 /* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
-  background-color: #f53c3c;
-  color: #ffffff;
+  background-color: @danger;
+  color: @on-emphasis;
   animation-name: blink;
   animation-duration: 0.5s;
   animation-timing-function: steps(12);
@@ -154,145 +214,81 @@ button:hover {
   animation-direction: alternate;
 }
 
+/* Power profiles */
 #power-profiles-daemon {
   padding-right: 10px;
 }
 
 #power-profiles-daemon.performance {
-  background-color: #f53c3c;
-  color: #ffffff;
+  background-color: @danger;
+  color: @on-emphasis;
 }
 
 #power-profiles-daemon.balanced {
-  background-color: #2980b9;
-  color: #ffffff;
+  background-color: @accent;
+  color: @on-emphasis;
 }
 
 #power-profiles-daemon.power-saver {
-  background-color: #2ecc71;
-  color: #000000;
+  background-color: @success;
+  color: @on-emphasis;
 }
 
 label:focus {
-  background-color: #000000;
+  background-color: @bg-hover;
 }
 
-#cpu {
-  background-color: #2ecc71;
-  color: #000000;
-}
-
-#memory {
-  background-color: #9b59b6;
-}
-
-#disk {
-  background-color: #964B00;
-}
-
-#backlight {
-  background-color: #90b1b1;
-}
-
-#network {
-  background-color: #2980b9;
-}
-
-#network.disconnected {
-  background-color: #f53c3c;
-}
-
-#pulseaudio {
-  background-color: #f1c40f;
-  color: #000000;
-}
-
-#pulseaudio.muted {
-  background-color: #90b1b1;
-  color: #2a5c45;
-}
-
-#wireplumber {
-  background-color: #fff0f5;
-  color: #000000;
-}
-
-#wireplumber.muted {
-  background-color: #f53c3c;
-}
-
-#custom-media {
-  background-color: #66cc99;
-  color: #2a5c45;
-  min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-  background-color: #66cc99;
-}
-
-#custom-media.custom-vlc {
-  background-color: #ffa000;
-}
-
-#temperature {
-  background-color: #f0932b;
-}
-
-#temperature.critical {
-  background-color: #eb4d4b;
-}
-
-#tray {
-  background-color: #2980b9;
-}
-
+/* Tray */
 #tray>.passive {
   -gtk-icon-effect: dim;
 }
 
 #tray>.needs-attention {
   -gtk-icon-effect: highlight;
-  background-color: #eb4d4b;
-}
-
-#idle_inhibitor {
-  background-color: #2d3436;
+  background-color: @danger;
 }
 
 #idle_inhibitor.activated {
-  background-color: #ecf0f1;
-  color: #2d3436;
+  background-color: @fg-color;
+  color: @bg-color;
 }
 
+#scratchpad.empty {
+  background-color: transparent;
+}
+
+/* Media / MPD */
+#custom-media,
 #mpd {
-  background-color: #66cc99;
-  color: #2a5c45;
+  box-shadow: inset 0 -2px @success;
+}
+
+#custom-media {
+  min-width: 100px;
+}
+
+#custom-media.custom-vlc {
+  box-shadow: inset 0 -2px @severe;
 }
 
 #mpd.disconnected {
-  background-color: #f53c3c;
+  background-color: @danger;
+  color: @on-emphasis;
 }
 
 #mpd.stopped {
-  background-color: #90b1b1;
+  color: @fg-muted;
 }
 
 #mpd.paused {
-  background-color: #51a37a;
+  box-shadow: inset 0 -2px @fg-muted;
 }
 
-#language {
-  background: #00b093;
-  color: #740864;
-  padding: 0 5px;
-  min-width: 16px;
-}
-
+/* Keyboard state */
 #keyboard-state {
-  background: #97e1ad;
-  color: #000000;
-  padding: 0 0px;
+  background-color: @bg-subtle;
+  color: @fg-color;
+  padding: 0;
   margin: 0 5px;
   min-width: 16px;
 }
@@ -302,34 +298,27 @@ label:focus {
 }
 
 #keyboard-state>label.locked {
-  background: rgba(0, 0, 0, 0.2);
+  background-color: @bg-hover;
 }
 
-#scratchpad {
-  background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad.empty {
-  background-color: transparent;
-}
-
+/* Privacy indicators */
 #privacy {
   padding: 0;
 }
 
 #privacy-item {
   padding: 0 5px;
-  color: white;
+  color: @on-emphasis;
 }
 
 #privacy-item.screenshare {
-  background-color: #cf5700;
+  background-color: @severe;
 }
 
 #privacy-item.audio-in {
-  background-color: #1ca000;
+  background-color: @success;
 }
 
 #privacy-item.audio-out {
-  background-color: #0069d4;
+  background-color: @accent;
 }

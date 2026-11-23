@@ -1,3 +1,14 @@
-@define-color bg-color #112A46;
-@define-color fg-color #ACC8E5;
-@define-color border-color #000000;
+/* GitHub Dark High Contrast */
+@define-color bg-color #0a0c10;
+@define-color bg-subtle #272b33;
+@define-color bg-hover #3d444d;
+@define-color fg-color #f0f3f6;
+@define-color fg-muted #9ea7b3;
+@define-color border-color #7a828e;
+@define-color accent #71b7ff;
+@define-color success #26cd4d;
+@define-color warning #f0b72f;
+@define-color severe #ff9a68;
+@define-color danger #ff9492;
+@define-color done #cb9eff;
+@define-color on-emphasis #0a0c10;

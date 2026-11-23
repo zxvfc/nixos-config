@@ -131,7 +131,7 @@
   },
   "memory": {
     // "format": "{}% "
-    "format": "{percentage}%   | {swapPercentage}% 💾",
+    "format": "{percentage}% \uf538 | {swapPercentage}% \uf0ec",
     "tooltip": true,
     "tooltip-format": "RAM:\t{used}G of {total}G\nSwap:\t{swapUsed}G of {swapTotal}G"
   },
