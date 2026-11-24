@@ -19,6 +19,11 @@
           hash = "sha256-6F9g0bgsFooHzE9r1byBox13OW09MKfPOGhpCo4G0lk=";
         };
         cargoHash = "sha256-GGkb8KWc2ZicSOKMErS+a97PT983weioDyE79HRxa4I=";
+        nativeBuildInputs = [ pkgs.pkg-config ];
+        buildInputs = [ pkgs.zstd ];
+        preBuild = ''
+          unset JEMALLOC_OVERRIDE
+        '';
         doCheck = false;
       };
       ktrs = pkgs.rustPlatform.buildRustPackage rec {
@@ -57,7 +62,7 @@
       ];
       pythonHook = ''
         export UV_PYTHON_DOWNLOADS=never
-        export LD_LIBRARBY_PATH="${
+        export LD_LIBRARY_PATH="${
           pkgs.lib.makeLibraryPath [
             pkgs.stdenv.cc.cc.lib
             pkgs.zlib
@@ -104,7 +109,11 @@
           ];
           shellHook = pythonHook;
         };
-        js = pkgs.mkShell { packages = nodePackages; };
+        js = pkgs.mkShell {
+          packages = nodePackages;
+
+          env.npm_config_manage_package_manager_versions = "false";
+        };
 
         postgress = pkgs.mkShell {
           packages = postgressPackages;
