@@ -33,27 +33,27 @@
         cargoHash = "sha256-yQYnjxxVj36Q4y1yEiKGwKRgLI+ulg5t7YRO4qAS7ic=";
         doCheck = false;
       };
-      jvmPackages = [
+      jvmPackages = with pkgs; [
         (pkgs.gradle_9.override { java = jdk; })
         jdk
         kmp-lsp
         ktrs
-        pkgs.kotlin
-        pkgs.ripgrep
-        pkgs.fd
-        pkgs.pkg-config
-        pkgs.zlib
-        pkgs.zlib.dev
+        kotlin
+        ripgrep
+        fd
+        pkg-config
+        zlib
+        zlib.dev
       ];
 
-      pythonPackages = [
+      pythonPackages = with pkgs; [
         py
-        pkgs.uv
-        pkgs.ruff
-        pkgs.basedpyright
-        pkgs.pyright
-        pkgs.ripgrep
-        pkgs.fd
+        uv
+        ruff
+        basedpyright
+        pyright
+        ripgrep
+        fd
       ];
       pythonHook = ''
         export UV_PYTHON_DOWNLOADS=never
@@ -68,6 +68,17 @@
         fi
         source .venv/bin/activate
       '';
+
+      nodePackages = with pkgs; [
+        nodejs
+        bun
+        pnpm
+        typescript
+        vtsls
+        biome
+        ripgrep
+        fd
+      ];
 
       postgressPackages = [ pkgs.postgresql ];
       postgressHook = ''
@@ -93,10 +104,13 @@
           ];
           shellHook = pythonHook;
         };
+        js = pkgs.mkShell { packages = nodePackages; };
+
         postgress = pkgs.mkShell {
           packages = postgressPackages;
           shellHook = postgressHook;
         };
+
         jvm-postgress = pkgs.mkShell {
           packages = jvmPackages ++ postgressPackages;
           shellHook = postgressHook;
