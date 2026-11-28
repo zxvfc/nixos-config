@@ -23,7 +23,7 @@ set $term alacritty
 set $menu tofi-run --num-results=5 --width=400 --height=400 | xargs swaymsg exec --
 
 seat * xcursor_theme Bibata-Modern-Classic 24
- 
+
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
@@ -275,6 +275,8 @@ smart_borders on
 smart_gaps on
 default_border pixel 2
 default_floating_border pixel 4
+
+include ~/.config/sway-theme
 
 for_window [app_id="filechooser"] floating enable
 for_window [app_id="audiomixer"] floating enable

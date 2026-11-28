@@ -1,0 +1,6 @@
+# class                  border  background text    indicator child_border
+client.focused           #0349b4 #0349b4    #ffffff #622cbc   #0349b4
+client.focused_inactive  #20252c #ced5dc    #0e1116 #ced5dc   #ced5dc
+client.focused_tab_title #20252c #ced5dc    #0e1116
+client.unfocused         #20252c #ffffff    #66707b #e7ecf0   #e7ecf0
+client.urgent            #a0111f #a0111f    #ffffff #a0111f   #a0111f
