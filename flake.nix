@@ -93,11 +93,5 @@
         modules = [ ./hosts/phone ];
       };
 
-      templates = {
-        jvm = {
-          path = ./templates/jvm;
-          description = "Java/Kotlin dev shell";
-        };
-      };
     };
 }
