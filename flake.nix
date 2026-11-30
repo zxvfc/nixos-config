@@ -18,7 +18,7 @@
       flake = false;
     };
     nix-on-droid = {
-      url = "github:newAM/nix-on-droid/update-proot";
+      url = "github:nix-community/nix-on-droid";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
