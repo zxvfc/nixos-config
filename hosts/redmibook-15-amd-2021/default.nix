@@ -5,6 +5,13 @@
   ];
   networking.hostName = "redmibook-15-amd-2021";
 
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8 * 1024;
+    }
+  ];
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = false;
