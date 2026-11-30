@@ -71,7 +71,6 @@
 
   home-manager.backupFileExtension = "backup";
   home-manager.users.zxvfc = _: {
-    home.stateVersion = "26.11";
 
     services.darkman.enable = true;
 
