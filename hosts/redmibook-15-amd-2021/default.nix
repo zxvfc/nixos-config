@@ -1,5 +1,8 @@
 { pkgs, ... }: {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ./acpi.nix
+  ];
   networking.hostName = "redmibook-15-amd-2021";
 
   hardware.bluetooth = {
