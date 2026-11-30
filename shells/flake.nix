@@ -67,7 +67,7 @@
             pkgs.stdenv.cc.cc.lib
             pkgs.zlib
           ]
-        }:''${LD_LIBRARBY_PATH:-}"
+        }''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
         if [ ! -d .venv ]; then
           uv venv
         fi

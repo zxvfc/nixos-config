@@ -17,7 +17,7 @@ return {
   {
     "stevearc/conform.nvim",
     opts = {
-      formatter_by_ft = {
+      formatters_by_ft = {
         gdscript = { "gdformat" },
       },
     },
