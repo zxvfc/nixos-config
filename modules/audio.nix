@@ -1,11 +1,10 @@
-{ pkgs, ... }: {
+{ pkgs, config, ... }: {
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
 
     alsa.enable = true;
     pulse.enable = true;
-    jack.enable = true;
 
     extraConfig.pipewire."loopback" = {
       "context.modules" = [
@@ -79,6 +78,7 @@
       LADSPA_PATH = "/run/current-system/sw/lib/ladspa";
     };
     systemPackages = with pkgs; [
+      config.services.pipewire.package.jack
       ardour
       qpwgraph
       guitarix-vst
