@@ -3,7 +3,19 @@
     ./hardware-configuration.nix
     ./acpi.nix
   ];
-  networking.hostName = "redmibook-15-amd-2021";
+  networking = {
+    hostName = "redmibook-15-amd-2021";
+    networkmanager.enable = false;
+    useDHCP = false;
+    useNetworkd = true;
+    wireless.iwd = {
+      enable = true;
+      settings = {
+        General.EnableNetworkConfiguration = true;
+        Network.EnableIPv6 = true;
+      };
+    };
+  };
 
   swapDevices = [
     {
@@ -17,7 +29,18 @@
     powerOnBoot = false;
   };
 
-  services.tuned.enable = true;
+  services = {
+    tuned.enable = true;
+    resolved.enable = true;
+    # usbmuxd.enable = true; # uncomment only for iPhone tethering
+  };
+  systemd.network.wait-online.enable = false;
+  systemd.network.networks."20-wired" = {
+    matchConfig.Name = "en* eth* usb*";
+    networkConfig.DHCP = "yes";
+    dhcpV4Config.RouteMetric = 100;
+    linkConfig.RequiredForOnline = "no";
+  };
 
   boot = {
     blacklistedKernelModules = [ "i2c_piix4" ];
@@ -56,6 +79,7 @@
 
   environment.systemPackages = [
     pkgs.bluetui
+    pkgs.impala
     pkgs.cloudflared
   ];
 
