@@ -45,26 +45,27 @@ in
       fi
       $DRY_RUN_CMD sh -c 'printf "HostKey ${sshDir}/ssh_host_ed25519_key\nPort 8022\nPasswordAuthentication no\n" > "${sshDir}/sshd_config"'
     '';
-    knownHosts = ''
+    sshHosts = ''
       if [ -f "${config.user.home}/.ssh/id_ed25519" ]; then
         $DRY_RUN_CMD mkdir -p "${config.user.home}/.ssh"
         $DRY_RUN_CMD sh -c '
           umask 077
           ${pkgs.age}/bin/age -d \
-          -i "${config.user.home}/.ssh/id_ed25519" \
-          ${../../secrets/ssh_hosts.age} \
-          > "${config.user.home}/.ssh/known_hosts.tmp" \
-          && mv "${config.user.home}/.ssh/known_hosts.tmp" "${config.user.home}/.ssh/known_hosts"
+            -i "${config.user.home}/.ssh/id_ed25519" \
+            ${../../secrets/ssh_hosts.age} \
+            > "${config.user.home}/.ssh/ssh_hosts.tmp" \
+          && mv "${config.user.home}/.ssh/ssh_hosts.tmp" "${config.user.home}/.ssh/ssh_hosts"
 
           cfg="${config.user.home}/.ssh/config"
           line="Include ${config.user.home}/.ssh/ssh_hosts"
-          if ! grep -qxF "$line" "$cfg" 2>/dev/null; then
-            { echo "$line"; echo; cat "$cfg" 2>/dev/null; } > "$cfg.tmp" && mv "$cfg.tmp" "$cfg"
+          touch "$cfg"
+          if ! grep -qxF "$line" "$cfg"; then
+            { echo "$line"; echo; cat "$cfg"; } > "$cfg.tmp" && mv "$cfg.tmp" "$cfg"
           fi
           chmod 600 "$cfg"
         '
       else
-        echo "warning: ~/.ssh/id_ed25519 missing, skipping known_hosts decrypt"
+        echo "warning: ~/.ssh/id_ed25519 missing, skipping ssh_hosts decrypt"
       fi
     '';
   };
