@@ -12,8 +12,8 @@ in
 {
   system.stateVersion = "24.05";
   nix.extraOptions = ''
-    		experimental-features = nix-command flakes
-    	'';
+    experimental-features = nix-command flakes
+  '';
 
   environment.packages = with pkgs; [
     neovim
@@ -26,13 +26,13 @@ in
     age
 
     (writeScriptBin "sshd-start" ''
-      			#!${runtimeShell}
-      			exec ${openssh}/bin/sshd -f ${sshDir}/sshd_config -D
-      		'')
+      #!${runtimeShell}
+      exec ${openssh}/bin/sshd -f ${sshDir}/sshd_config -D
+    '')
     (writeScriptBin "tunnel-start" ''
-      			#!${runtimeShell}
-      			exec ${cloudflared}/bin/cloudflared tunnel --no-autoupdate run --token-file ${config.user.home}/.cloudflared/token
-      		'')
+      #!${runtimeShell}
+      exec ${cloudflared}/bin/cloudflared tunnel --no-autoupdate run --token-file ${config.user.home}/.cloudflared/token
+    '')
 
   ];
 
