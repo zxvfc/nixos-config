@@ -55,6 +55,13 @@ in
           ${../../secrets/ssh_hosts.age} \
           > "${config.user.home}/.ssh/known_hosts.tmp" \
           && mv "${config.user.home}/.ssh/known_hosts.tmp" "${config.user.home}/.ssh/known_hosts"
+
+          cfg="${config.user.home}/.ssh/config"
+          line="Include ${config.user.home}/.ssh/ssh_hosts"
+          if ! grep -qxF "$line" "$cfg" 2>/dev/null; then
+            { echo "$line"; echo; cat "$cfg" 2>/dev/null; } > "$cfg.tmp" && mv "$cfg.tmp" "$cfg"
+          fi
+          chmod 600 "$cfg"
         '
       else
         echo "warning: ~/.ssh/id_ed25519 missing, skipping known_hosts decrypt"
