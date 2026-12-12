@@ -9,6 +9,10 @@
         "flakes"
       ];
       auto-optimise-store = true;
+      http-connections = 50;
+      max-substitution-jobs = 64;
+      download-buffer-size = 536870912;
+      connect-timeout = 5;
     };
     gc = {
       automatic = true;
