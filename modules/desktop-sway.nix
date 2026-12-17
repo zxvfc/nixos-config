@@ -58,6 +58,7 @@
     wiremix
     wl-clipboard
     yazi
+    ueberzugpp
     grim
     slurp
     ungoogled-chromium
