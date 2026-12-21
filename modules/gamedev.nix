@@ -1,3 +1,3 @@
 { pkgs, ... }: {
-  environment.systemPackages = [ pkgs.godot ];
+  environment.systemPackages = [ pkgs.godotPackages_4_8.godot ];
 }
